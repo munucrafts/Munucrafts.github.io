@@ -219,27 +219,62 @@
       font-size: 13.5px;
     }
 
-    /* icon-only social buttons */
+    /* icon-only social links: square tiles with brand accents */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
     .links .btn {
+      --c: var(--signal);
       position: relative;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       padding: 0;
       gap: 0;
       justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--line-bright);
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      color: var(--c);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: visible;
+      transition: transform .2s ease, background .2s ease, color .2s ease,
+        border-color .2s ease, box-shadow .2s ease;
     }
 
     .links .btn i {
-      font-size: 17px;
+      font-size: 18px;
+      color: inherit;
     }
+
+    .links .btn:hover,
+    .links .btn:focus-visible {
+      transform: translateY(-3px);
+      background: var(--c);
+      color: var(--void);
+      border-color: var(--c);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 40%, transparent);
+      outline: none;
+    }
+
+    .links .btn:nth-child(1) { --c: #7cc4ff; }
+    .links .btn:nth-child(2) { --c: #4aa3e8; }
+    .links .btn:nth-child(3) { --c: #c58bdb; }
+    .links .btn:nth-child(4) { --c: #5aa9f0; }
+    .links .btn:nth-child(5) { --c: #ff6b6b; }
+    .links .btn:nth-child(6) { --c: #ff7f7f; }
+    .links .btn:nth-child(7) { --c: #ff8a4c; }
 
     /* tooltip */
     .links .btn::after {
       content: attr(data-tooltip);
       position: absolute;
-      bottom: calc(100% + 8px);
+      bottom: calc(100% + 12px);
       left: 50%;
-      transform: translateX(-50%) translateY(12px) scale(0.85);
+      transform: translateX(-50%) translateY(10px) scale(0.85);
       background: var(--void);
       color: var(--ink);
       border: 1px solid var(--line-bright);
@@ -250,7 +285,7 @@
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity .25s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+      transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
       z-index: 20;
     }
 
@@ -258,34 +293,6 @@
     .links .btn:focus-visible::after {
       opacity: 1;
       transform: translateX(-50%) translateY(0) scale(1);
-    }
-
-    .links .btn:nth-child(1) i {
-      color: var(--signal);
-    }
-
-    .links .btn:nth-child(2) i {
-      color: var(--accent-cool);
-    }
-
-    .links .btn:nth-child(3) i {
-      color: var(--cat-tools);
-    }
-
-    .links .btn:nth-child(4) i {
-      color: var(--accent-cool);
-    }
-
-    .links .btn:nth-child(5) i {
-      color: var(--cat-gameplay);
-    }
-
-    .links .btn:nth-child(6) i {
-      color: var(--cat-raster);
-    }
-
-    .links .btn:nth-child(7) i {
-      color: var(--cat-unreal);
     }
 
     .section-header {
@@ -593,13 +600,11 @@
       background: var(--panel);
       border: 1.5px solid #6b7385;
       width: 100%;
-      max-width: 1272px;
-      /* same as the projects grid */
+      max-width: 1272px;          /* same as the projects grid */
       overflow: hidden;
       margin: auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      /* images / details, 50-50 */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);  /* images / details, 50-50 */
       box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
     }
 
@@ -898,7 +903,7 @@
       }
 
       .links {
-        justify-content: center;
+        align-self: center;
       }
     }
 
@@ -961,19 +966,16 @@
           <a class="btn" data-tooltip="GitHub" aria-label="GitHub" href="https://github.com/munucrafts" target="_blank">
             <i class="fab fa-github"></i>
           </a>
-          <a class="btn" data-tooltip="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/munucrafts/"
-            target="_blank">
+          <a class="btn" data-tooltip="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/munucrafts/" target="_blank">
             <i class="fab fa-linkedin"></i>
           </a>
-          <a class="btn" data-tooltip="YouTube" aria-label="YouTube" href="https://www.youtube.com/@munucrafts"
-            target="_blank">
+          <a class="btn" data-tooltip="YouTube" aria-label="YouTube" href="https://www.youtube.com/@munucrafts" target="_blank">
             <i class="fab fa-youtube"></i>
           </a>
           <a class="btn" data-tooltip="Itch.io" aria-label="Itch.io" href="https://munucrafts.itch.io" target="_blank">
             <i class="fas fa-gamepad"></i>
           </a>
-          <a class="btn" data-tooltip="Shadertoy" aria-label="Shadertoy"
-            href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank">
+          <a class="btn" data-tooltip="Shadertoy" aria-label="Shadertoy" href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank">
             <i class="fas fa-code"></i>
           </a>
         </nav>
