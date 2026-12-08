@@ -187,9 +187,9 @@
     }
 
     .links {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(110px, auto));
-      gap: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -219,13 +219,45 @@
       font-size: 13.5px;
     }
 
+    /* icon-only social buttons */
     .links .btn {
-      font-size: 13.5px;
-      width: 100%;
+      position: relative;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      gap: 0;
+      justify-content: center;
     }
 
     .links .btn i {
-      font-size: 13px;
+      font-size: 17px;
+    }
+
+    /* tooltip */
+    .links .btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(12px) scale(0.85);
+      background: var(--void);
+      color: var(--ink);
+      border: 1px solid var(--line-bright);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1);
+      z-index: 20;
+    }
+
+    .links .btn:hover::after,
+    .links .btn:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
     }
 
     .links .btn:nth-child(1) i {
@@ -561,11 +593,13 @@
       background: var(--panel);
       border: 1.5px solid #6b7385;
       width: 100%;
-      max-width: 1272px;          /* same as the projects grid */
+      max-width: 1272px;
+      /* same as the projects grid */
       overflow: hidden;
       margin: auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);  /* images / details, 50-50 */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      /* images / details, 50-50 */
       box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
     }
 
@@ -864,7 +898,7 @@
       }
 
       .links {
-        grid-template-columns: repeat(2, minmax(110px, auto));
+        justify-content: center;
       }
     }
 
@@ -917,27 +951,30 @@
         </div>
 
         <nav class="links">
-          <a class="btn resume"
+          <a class="btn resume" data-tooltip="Resume" aria-label="Resume"
             href="https://drive.google.com/file/d/1nTlIL2HIKtqSjpGZBsgVzfwGdotriTg5/view?usp=sharing" target="_blank">
-            <i class="fas fa-file"></i> Resume
+            <i class="fas fa-file"></i>
           </a>
-          <a class="btn" href="#" id="sidebar-email-link">
-            <i class="fas fa-envelope"></i> Email
+          <a class="btn" data-tooltip="Email" aria-label="Email" href="#" id="sidebar-email-link">
+            <i class="fas fa-envelope"></i>
           </a>
-          <a class="btn" href="https://github.com/munucrafts" target="_blank">
-            <i class="fab fa-github"></i> GitHub
+          <a class="btn" data-tooltip="GitHub" aria-label="GitHub" href="https://github.com/munucrafts" target="_blank">
+            <i class="fab fa-github"></i>
           </a>
-          <a class="btn" href="https://www.linkedin.com/in/munucrafts/" target="_blank">
-            <i class="fab fa-linkedin"></i> LinkedIn
+          <a class="btn" data-tooltip="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/munucrafts/"
+            target="_blank">
+            <i class="fab fa-linkedin"></i>
           </a>
-          <a class="btn" href="https://www.youtube.com/@munucrafts" target="_blank">
-            <i class="fab fa-youtube"></i> YouTube
+          <a class="btn" data-tooltip="YouTube" aria-label="YouTube" href="https://www.youtube.com/@munucrafts"
+            target="_blank">
+            <i class="fab fa-youtube"></i>
           </a>
-          <a class="btn" href="https://munucrafts.itch.io" target="_blank">
-            <i class="fas fa-gamepad"></i> Itch.io
+          <a class="btn" data-tooltip="Itch.io" aria-label="Itch.io" href="https://munucrafts.itch.io" target="_blank">
+            <i class="fas fa-gamepad"></i>
           </a>
-          <a class="btn" href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank">
-            <i class="fas fa-code"></i> Shadertoy
+          <a class="btn" data-tooltip="Shadertoy" aria-label="Shadertoy"
+            href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank">
+            <i class="fas fa-code"></i>
           </a>
         </nav>
       </div>
@@ -1094,9 +1131,11 @@
 
       SHAPES.forEach(shape => {
         const margin = shape.side === 'right' ? (bgW - siteRight) : siteLeft;
-        if (margin < 90) return;
-        const scale = Math.min(shape.scale, margin);
-        const cx = shape.side === 'right' ? siteRight + margin / 2 : margin / 2;
+        const roomy = margin >= 90;
+        const scale = roomy ? Math.min(shape.scale, margin) : shape.scale * 0.8;
+        const cx = roomy
+          ? (shape.side === 'right' ? siteRight + margin / 2 : margin / 2)
+          : (shape.side === 'right' ? bgW - 30 : 30);
         const cy = bgH * shape.yr;
         const rotY = t * shape.speedY + shape.phaseY;
         const rotX = t * shape.speedX + shape.phaseX;
