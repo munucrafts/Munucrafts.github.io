@@ -1,4 +1,5 @@
 ---
+date: 2026-12-01
 order: 2
 title: Rocken Raster
 tag: Software Rasterizer
