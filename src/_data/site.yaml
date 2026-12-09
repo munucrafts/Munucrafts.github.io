@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────
+#  SITE-WIDE SETTINGS  (header, footer, social links)
+# ─────────────────────────────────────────────────────────────
+name: Munucrafts
+role: Graphics Software Engineer
+company: SONY
+company_url: https://www.sonyindiasoftware.co.in/
+
+bio: >-
+  Hi, I'm Sarthak, also known as Munucrafts. I'm into Computer Graphics Programming, Game
+  Programming and Unreal Engine. I love building graphics engines, renderers, video games, and
+  experimental projects. I'm currently working on several projects. Feel free to check those out
+  using the links below. You're Welcome to connect with me anytime.
+
+email: sarthakmishra520@gmail.com
+
+# The part of your Google Drive resume link between /d/ and /view
+resume_drive_id: 1nTlIL2HIKtqSjpGZBsgVzfwGdotriTg5
+
+github_url: https://github.com/munucrafts
+repo_url: https://github.com/munucrafts/Munucrafts.github.io
+
+# Icon buttons in the header. To add one, copy a block and edit it.
+#   icon  = any Font Awesome class      color = hover/accent color
+socials:
+  - name: Email
+    icon: fas fa-envelope
+    color: "#4aa3e8"
+    email: true
+  - name: GitHub
+    icon: fab fa-github
+    color: "#c58bdb"
+    url: https://github.com/munucrafts
+  - name: LinkedIn
+    icon: fab fa-linkedin
+    color: "#5aa9f0"
+    url: https://www.linkedin.com/in/munucrafts/
+  - name: YouTube
+    icon: fab fa-youtube
+    color: "#ff6b6b"
+    url: https://www.youtube.com/@munucrafts
+  - name: Itch.io
+    icon: fas fa-gamepad
+    color: "#ff7f7f"
+    url: https://munucrafts.itch.io
+  - name: Shadertoy
+    icon: fas fa-code
+    color: "#ff8a4c"
+    url: https://www.shadertoy.com/user/Munucrafts/sort=newest

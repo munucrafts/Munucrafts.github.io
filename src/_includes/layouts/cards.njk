@@ -1,0 +1,75 @@
+---
+scripts:
+  - /js/cards.js
+---
+{% extends "layouts/base.njk" %}
+{% set items = collections.content | cardItems(list) %}
+
+{% block counter %}<span class="section-count">{{ items | length | pad2 }} Entries</span>{% endblock %}
+
+{% block content %}
+<div class="grid" id="grid">
+  {%- for p in items %}
+  <article class="card" style="--swatch: {{ p.color }}" data-index="{{ loop.index0 }}" tabindex="0" role="button"
+    aria-label="Open {{ p.title }}">
+    <div class="tick tl"></div>
+    <div class="tick br"></div>
+    <div class="card-thumb">
+      {%- if p.thumbnail %}
+      <img src="{{ p.thumbnail }}" alt="" loading="lazy" />
+      {%- else %}
+      <div class="card-thumb-placeholder"><i class="{{ p.icon }}"></i></div>
+      {%- endif %}
+    </div>
+    <div class="card-body">
+      <h3 class="card-title">{{ p.title }}</h3>
+      <span class="card-tag">{{ p.tag }}</span>
+      <p class="card-desc">{{ p.desc | truncate(140, true, "…") }}</p>
+    </div>
+    <div class="card-footer">
+      {%- for c in p.chips %}<span class="chip">{{ c }}</span>{% endfor %}
+    </div>
+  </article>
+  {%- endfor %}
+</div>
+<script type="application/json" id="cards-data">{{ items | json | safe }}</script>
+{% endblock %}
+
+{% block modal %}
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+
+    <div class="modal-carousel" id="m-carousel">
+      <div class="carousel-track" id="m-track"></div>
+      <button class="carousel-btn carousel-prev" id="m-prev" aria-label="Previous image">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="carousel-btn carousel-next" id="m-next" aria-label="Next image">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="carousel-dots" id="m-dots"></div>
+      <div class="carousel-counter" id="m-counter"></div>
+      <div class="modal-hero-tag" id="m-tag-wrap"></div>
+      <div class="modal-close" id="m-close" role="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></div>
+    </div>
+
+    <div class="modal-body">
+      <h2 class="modal-title" id="m-title"></h2>
+      <p class="modal-sub" id="m-sub"></p>
+      <p class="modal-desc" id="m-desc"></p>
+      <p class="feat-label">Key features</p>
+      <div class="feat-grid" id="m-feats"></div>
+      <div style="margin-bottom:22px;">
+        <p class="feat-label" style="margin-bottom:8px;">Technology</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="m-chips"></div>
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="m-link" href="#" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> View Code
+        </a>
+        <button class="btn" id="m-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

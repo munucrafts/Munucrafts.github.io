@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: Contact
+tab: Contact
+order: 3
+permalink: /contact/
+scripts:
+  - /js/contact.js
+---
+<div class="contact-wrap">
+  <p class="contact-intro">
+    Got a project, a question, or just want to talk graphics, games, engines, or anything else? Reach out
+    directly. Copy the address below and drop it into whatever you use, Gmail, Outlook, or your phone's mail app.
+  </p>
+  <div class="contact-form">
+    <div class="form-field">
+      <label for="contact-email-display">Email</label>
+      <div class="compose-actions" style="align-items:center; gap:10px;">
+        <span class="compose-row-value" id="contact-email-display" style="font-size:16px; padding:8px 0;">Loading...</span>
+        <button type="button" class="btn btn-primary" id="copy-email-btn">
+          <i class="fa-solid fa-copy"></i> Copy Email
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

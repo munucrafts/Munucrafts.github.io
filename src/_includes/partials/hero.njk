@@ -1,0 +1,25 @@
+<header class="hero">
+  <div class="hero-top">
+    <div class="hero-id">
+      <img src="/images/logo.png" alt="{{ site.name }} logo" class="header-logo" />
+      <div class="name-block">
+        <h1 class="site-title">{{ site.name | upper }}</h1>
+        <p class="status-line">
+          {{ site.role }} at <a href="{{ site.company_url }}" target="_blank" rel="noopener" class="company-link">{{ site.company }}</a>
+        </p>
+      </div>
+    </div>
+
+    <nav class="links" aria-label="Social links">
+      {%- for s in site.socials %}
+      <a class="btn" style="--c: {{ s.color }}" data-tooltip="{{ s.name }}" aria-label="{{ s.name }}"
+        {% if s.email %}href="#" id="sidebar-email-link"{% else %}href="{{ s.url }}" target="_blank" rel="noopener"{% endif %}>
+        <i class="{{ s.icon }}"></i>
+      </a>
+      {%- endfor %}
+    </nav>
+  </div>
+
+  <p class="bio">{{ site.bio }}</p>
+  <hr class="hero-rule" />
+</header>

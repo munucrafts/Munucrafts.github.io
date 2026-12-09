@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+title: Blog
+description: Posts by Munucrafts.
+tab: Blog
+order: 4
+permalink: /blog/
+---
+{% if collections.posts.length %}
+<div class="post-list">
+  {%- for post in collections.posts %}
+  <a class="post-item" href="{{ post.url }}">
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>
+    <h2>{{ post.data.title }}</h2>
+    {%- if post.data.summary %}<p>{{ post.data.summary }}</p>{% endif %}
+  </a>
+  {%- endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <i class="fa-regular fa-pen-to-square"></i>
+  <p>No posts yet. Check back soon.</p>
+</div>
+{% endif %}
