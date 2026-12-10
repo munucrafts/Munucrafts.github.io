@@ -22,7 +22,7 @@
   --shadow-hover: 0 10px 24px rgba(20, 40, 80, .14);
   --card-border: #b9c1cd;
   --btn-border: rgba(20, 30, 50, .25);
-  --logo-ring: rgba(20, 30, 50, .35);
+  --logo-ring: rgba(20, 30, 50, .75);
   --tile-highlight: rgba(255, 255, 255, .8);
   --count-border: rgba(20, 30, 50, .35); --count-bg: rgba(255, 255, 255, .85);
   --counter-color: var(--ink-dim);
