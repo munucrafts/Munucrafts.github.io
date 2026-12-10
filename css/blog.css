@@ -1,11 +1,12 @@
 /* Blog tab: grid of post cards, same family as Software with a teal accent */
+:root { --blog-accent: #1a8a7e; }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.blog-card { background: var(--panel); border: 1.5px solid #6b7385; border-top: 5px solid #3fb8a8; cursor: pointer; display: flex; flex-direction: column; transition: border-color .2s, background .2s, transform .2s; }
-.blog-card:hover { background: var(--panel-2); border-color: var(--signal); border-top-color: #3fb8a8; transform: translateY(-3px); }
+.blog-card { background: var(--panel); border: 1px solid var(--line-bright); border-top: 5px solid var(--blog-accent); box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.blog-card:hover { border-color: var(--signal); border-top-color: var(--blog-accent); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .blog-cover { height: 150px; background: var(--panel-2); display: flex; align-items: center; justify-content: center; color: var(--line-bright); font-size: 30px; overflow: hidden; }
 .blog-cover img { width: 100%; height: 100%; object-fit: cover; }
 .blog-body { padding: 12px 14px 10px; flex: 1; }
-.blog-meta { font-family: var(--font-mono); font-size: 12.5px; color: #3fb8a8; margin-bottom: 6px; }
+.blog-meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--blog-accent); margin-bottom: 6px; }
 .blog-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
 .blog-desc { font-size: 14.5px; color: var(--ink-body); line-height: 1.55; }
 .blog-footer { padding: 10px 14px; border-top: 1px solid var(--line); display: flex; gap: 6px; flex-wrap: wrap; }

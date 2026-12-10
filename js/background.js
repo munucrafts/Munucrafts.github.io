@@ -2,6 +2,7 @@
 (() => {
   const canvas = document.getElementById('bg'), cx = canvas.getContext('2d');
   let W, H, siteLeft = 0, siteRight = 0;
+  const WIRE = getComputedStyle(document.documentElement).getPropertyValue('--wire').trim() || '70, 110, 160';
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -46,7 +47,7 @@
       });
       EDGES.forEach(([a, b]) => {
         const alpha = 0.25 + Math.max(0, ((P[a].z + P[b].z) / 2 + 1.6) / 3.2) * 0.75;
-        cx.strokeStyle = `rgba(150,200,240,${alpha.toFixed(1)})`;
+        cx.strokeStyle = `rgba(${WIRE}, ${(alpha * 0.45).toFixed(2)})`;
         cx.lineWidth = 1;
         cx.beginPath(); cx.moveTo(P[a].x, P[a].y); cx.lineTo(P[b].x, P[b].y); cx.stroke();
       });

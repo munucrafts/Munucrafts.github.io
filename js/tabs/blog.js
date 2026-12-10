@@ -20,7 +20,7 @@ App.registerTab({
         <div class="blog-footer">${b.tags.map(t => `<span class="chip">${t}</span>`).join('')}</div>`;
       card.addEventListener('click', () => b.url
         ? window.open(b.url, '_blank')
-        : App.openModal({ title: b.title, subtitle: meta, tag: 'Blog', color: '#3fb8a8', icon: b.icon,
+        : App.openModal({ title: b.title, subtitle: meta, tag: 'Blog', color: 'var(--blog-accent)', icon: b.icon,
                           desc: b.desc, chips: b.tags, images: b.cover ? [b.cover] : [] }));
       grid.appendChild(card);
     });

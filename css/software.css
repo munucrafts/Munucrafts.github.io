@@ -1,7 +1,7 @@
 /* Software tab: grid of project cards */
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.card { background: var(--panel); border: 1.5px solid #6b7385; border-top: 5px solid var(--swatch, var(--line-bright)); overflow: hidden; cursor: pointer; position: relative; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
-.card:hover { background: var(--panel-2); border-color: var(--signal); border-top-color: var(--swatch, var(--signal)); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); }
+.card { background: var(--panel); border: 1px solid var(--line-bright); box-shadow: var(--shadow); border-top: 5px solid var(--swatch, var(--line-bright)); overflow: hidden; cursor: pointer; position: relative; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+.card:hover { background: var(--panel); border-color: var(--signal); border-top-color: var(--swatch, var(--signal)); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .tick { position: absolute; width: 10px; height: 10px; border: 1.5px solid var(--accent-cool); opacity: 0; transition: opacity .2s; z-index: 3; pointer-events: none; }
 .tick.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
 .tick.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
