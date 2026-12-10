@@ -3,12 +3,12 @@ App.registerTab({
   id: 'contact',
   label: 'Contact',
   render(page) {
-    page.innerHTML = `
-      <p class="contact-intro">
-        Got a project, a question, or just want to talk graphics, games, engines, or anything else? Reach out
-        directly. Copy the address below and drop it into whatever you use, Gmail, Outlook, or your phone's mail app.
-      </p>
+    ppage.innerHTML = `
       <div class="contact-form">
+        <p class="contact-intro">
+          Got a project, a question, or just want to talk graphics, games, engines, or anything else? Reach out
+          directly. Copy the address below and drop it into whatever you use, Gmail, Outlook, or your phone's mail app.
+        </p>
         <div class="form-field">
           <label>Email</label>
           <div class="compose-actions">
