@@ -43,9 +43,18 @@ const App = (() => {
   function setupThemeToggle() {
     const btn = document.getElementById('theme-toggle');
     const root = document.documentElement;
+
+    const SUN_SVG = `
+      <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+      </svg>`;
+    const MOON_ICON = '<i class="fa-solid fa-moon"></i>';
+
     const paint = () => {
       const dark = root.dataset.theme === 'dark';
-      btn.innerHTML = `<i class="${dark ? 'fa-regular fa-sun' : 'fa-solid fa-moon'}"></i>`;
+      btn.innerHTML = dark ? SUN_SVG : MOON_ICON;
       btn.title = dark ? 'Light theme' : 'Dark theme';
     };
     btn.addEventListener('click', () => {
@@ -55,7 +64,7 @@ const App = (() => {
     });
     paint();
   }
-  
+
   /* ── modal ──
      data: { images, icon, title, subtitle, tag, color, desc, features, chips, link, linkIcon, linkLabel } */
   let idx = 0, total = 0;
