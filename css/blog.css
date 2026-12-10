@@ -1,5 +1,6 @@
 /* Blog tab: grid of post cards, same family as Software with a teal accent */
 :root { --blog-accent: #1a8a7e; }
+:root[data-theme="dark"] { --blog-accent: #3fb8a8; }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .blog-card { background: var(--panel); border: 1px solid var(--line-bright); border-top: 5px solid var(--blog-accent); box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .blog-card:hover { border-color: var(--signal); border-top-color: var(--blog-accent); transform: translateY(-3px); box-shadow: var(--shadow-hover); }

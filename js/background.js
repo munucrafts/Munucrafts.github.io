@@ -2,7 +2,6 @@
 (() => {
   const canvas = document.getElementById('bg'), cx = canvas.getContext('2d');
   let W, H, siteLeft = 0, siteRight = 0;
-  const WIRE = getComputedStyle(document.documentElement).getPropertyValue('--wire').trim() || '70, 110, 160';
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -30,6 +29,8 @@
 
   function frame(t) {
     cx.clearRect(0, 0, W, H);
+    const css = getComputedStyle(document.documentElement);
+    const wire = css.getPropertyValue('--wire').trim(), wireA = parseFloat(css.getPropertyValue('--wire-alpha')) || 1;
     measureSite();
     SHAPES.forEach(s => {
       const margin = s.side === 'right' ? (W - siteRight) : siteLeft;
@@ -47,7 +48,7 @@
       });
       EDGES.forEach(([a, b]) => {
         const alpha = 0.25 + Math.max(0, ((P[a].z + P[b].z) / 2 + 1.6) / 3.2) * 0.75;
-        cx.strokeStyle = `rgba(${WIRE}, ${(alpha * 0.45).toFixed(2)})`;
+        cx.strokeStyle = `rgba(${wire}, ${(alpha * wireA).toFixed(2)})`;
         cx.lineWidth = 1;
         cx.beginPath(); cx.moveTo(P[a].x, P[a].y); cx.lineTo(P[b].x, P[b].y); cx.stroke();
       });

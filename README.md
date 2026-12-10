@@ -59,7 +59,7 @@ Example: a "Shaders" tab.
 
    ```js
    App.registerTab({
-     id: 'shader',        // link: yoursite/#shader
+     id: 'shader',        // unique name for the tab
      label: 'Shaders',    // text in the tab bar
      render(page) {
        App.setCount(SHADER_LIST.length);
@@ -91,6 +91,16 @@ Example: a "Shaders" tab.
    ```
 
 Tabs appear in the bar in the same order as their script tags. A tab without a list (like Contact) skips step 1.
+
+To grey out a tab without deleting it, add `disabled: true` to its `App.registerTab({...})` (the Blogs tab is set up this way). To hide it completely, remove its script tags from `index.html`.
+
+## Light and dark theme
+
+The toggle next to the social links switches themes and remembers the choice in the visitor’s browser. Light colours are in `:root` at the top of `css/styles.css`; dark colours are in `:root[data-theme="dark"]` just below. A tab’s own CSS file can add dark overrides the same way (see `blog.css`).
+
+## Updating files
+
+Every CSS/JS link in `index.html` ends in `?v=4`. After changing any of those files, raise the number so browsers load the new version instead of a cached one.
 
 ## Helpers in `app.js`
 
