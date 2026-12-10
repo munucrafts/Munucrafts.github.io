@@ -92,15 +92,15 @@ Example: a "Shaders" tab.
 
 Tabs appear in the bar in the same order as their script tags. A tab without a list (like Contact) skips step 1.
 
-To grey out a tab without deleting it, add `disabled: true` to its `App.registerTab({...})` (the Blogs tab is set up this way). To hide it completely, remove its script tags from `index.html`.
+To hide a tab without deleting anything, add `enabled: false` to its `App.registerTab({...})`. Set it to `true` to show the tab again. The Blogs tab is hidden this way, with its placeholder data kept in `blog-list.js`.
 
 ## Light and dark theme
 
-The toggle next to the social links switches themes and remembers the choice in the visitor’s browser. Light colours are in `:root` at the top of `css/styles.css`; dark colours are in `:root[data-theme="dark"]` just below. A tab’s own CSS file can add dark overrides the same way (see `blog.css`).
+The toggle on the right of the tab bar switches themes and remembers the choice in the visitor’s browser. Light colours are in `:root` at the top of `css/styles.css`; dark colours are in `:root[data-theme="dark"]` just below. A tab’s own CSS file can add dark overrides the same way (see `blog.css`).
 
 ## Updating files
 
-Every CSS/JS link in `index.html` ends in `?v=4`. After changing any of those files, raise the number so browsers load the new version instead of a cached one.
+Every CSS/JS link in `index.html` ends in `?v=5`. After changing any of those files, raise the number so browsers load the new version instead of a cached one.
 
 ## Helpers in `app.js`
 

@@ -7,7 +7,8 @@ const App = (() => {
   /* obfuscated email (avoids plaintext mailto: in page source) */
   const EMAIL = ['s','a','r','t','h','a','k','m','i','s','h','r','a','5','2','0'].join('') + '@' + ['g','m','a','i','l','.','c','o','m'].join('');
 
-  function registerTab(tab) { tabs.push(tab); } // { id, label, render(pageEl), disabled? }
+  // { id, label, render(pageEl), enabled? }  Tabs with enabled: false are left out completely.
+  function registerTab(tab) { if (tab.enabled !== false) tabs.push(tab); }
 
   /* Shows "0N Entries" in the box next to the tabs; pass null to hide it */
   function setCount(n) {
@@ -21,7 +22,7 @@ const App = (() => {
   }
 
   function show(id) {
-    const tab = tabs.find(t => t.id === id && !t.disabled) || tabs.find(t => !t.disabled);
+    const tab = tabs.find(t => t.id === id) || tabs[0];
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab.id));
     const page = document.getElementById('page');
     page.innerHTML = '';
@@ -31,7 +32,7 @@ const App = (() => {
 
   function start(defaultId) {
     const nav = document.getElementById('tab-nav');
-    nav.innerHTML = tabs.map(t => `<button class="tab-btn" data-tab="${t.id}"${t.disabled ? ' disabled' : ''}>${t.label}</button>`).join('');
+    nav.innerHTML = tabs.map(t => `<button class="tab-btn" data-tab="${t.id}">${t.label}</button>`).join('');
     nav.addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) show(b.dataset.tab); });
     document.getElementById('sidebar-email-link').href = 'mailto:' + EMAIL;
     setupThemeToggle();
@@ -45,7 +46,7 @@ const App = (() => {
     const paint = () => {
       const dark = root.dataset.theme === 'dark';
       btn.innerHTML = `<i class="fa-solid fa-${dark ? 'sun' : 'moon'}"></i>`;
-      btn.dataset.tooltip = dark ? 'Light theme' : 'Dark theme';
+      btn.title = dark ? 'Light theme' : 'Dark theme';
     };
     btn.addEventListener('click', () => {
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';

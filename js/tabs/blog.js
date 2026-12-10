@@ -2,7 +2,7 @@
 App.registerTab({
   id: 'blog',
   label: 'Blogs',
-  disabled: true,   // set to false (or delete this line) to turn the tab back on
+  enabled: false,   // hidden for now; set to true to show the Blogs tab
   render(page) {
     App.setCount(BLOG_LIST.length);
     page.innerHTML = '<div class="blog-grid"></div>';

@@ -19,8 +19,8 @@
   --wire-alpha: .45;
   --tile-bg: rgba(255, 255, 255, .92);   /* carousel buttons, counter */
   --overlay: rgba(20, 28, 40, .45);
-  /* social link colours, in order: email, github, linkedin, youtube, itch, shadertoy, theme */
-  --s1: #1f6fd1; --s2: #24292f; --s3: #0a66c2; --s4: #e02f2f; --s5: #e2445c; --s6: #d9641e; --s7: #6a5acd;
+  /* social link colours, in order: email, github, linkedin, youtube, itch, shadertoy */
+  --s1: #1f6fd1; --s2: #24292f; --s3: #0a66c2; --s4: #e02f2f; --s5: #e2445c; --s6: #d9641e;
 }
 
 /* dark theme (the original look) */
@@ -39,7 +39,7 @@
   --wire: 150, 200, 240; --wire-alpha: 1;
   --tile-bg: rgba(13, 15, 19, .8);
   --overlay: rgba(6, 7, 9, .85);
-  --s1: #4aa3e8; --s2: #c58bdb; --s3: #5aa9f0; --s4: #ff6b6b; --s5: #ff7f7f; --s6: #ff8a4c; --s7: #ffd36b;
+  --s1: #4aa3e8; --s2: #c58bdb; --s3: #5aa9f0; --s4: #ff6b6b; --s5: #ff7f7f; --s6: #ff8a4c;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-sans: 'IBM Plex Sans', sans-serif;
 }
@@ -63,16 +63,16 @@ html { overflow-y: scroll; }
 @media (min-width: 1600px) { .site { max-width: 1560px; } }
 
 /* ── hero ── */
-.hero { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-.hero-id { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-.header-Logo { width: 56px; height: 56px; object-fit: contain; border: 2px solid var(--panel); background: var(--panel); padding: 2px; border-radius: 38px; box-shadow: 0 0 0 1px var(--line-bright), var(--shadow); flex-shrink: 0; }
-.name-block { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
-.site-title { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
-.status-line { font-family: var(--font-mono); font-size: 15px; color: var(--ink-body); letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap; }
+.hero { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.hero-id { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+.header-Logo { width: 76px; height: 76px; object-fit: contain; border: 2px solid var(--panel); background: var(--panel); padding: 2px; border-radius: 38px; box-shadow: 0 0 0 1px var(--line-bright), var(--shadow); flex-shrink: 0; }
+.name-block { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.site-title { font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
+.status-line { font-family: var(--font-mono); font-size: 17px; color: var(--ink-body); letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap; }
 .company-link { color: var(--signal); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: border-color .2s; }
 .company-link:hover { border-color: var(--signal); }
-.bio { font-size: 14.5px; color: var(--ink-body); line-height: 1.55; }
+.bio { font-size: 15.5px; color: var(--ink-body); line-height: 1.65; }
 .hero-rule { height: 1px; background: var(--line-bright); border: none; margin: 0; }
 
 /* ── buttons ── */
@@ -84,12 +84,11 @@ html { overflow-y: scroll; }
 
 /* ── social links: square tiles with brand accents ── */
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-shrink: 0; }
-.links .btn { --c: var(--signal); position: relative; width: 40px; height: 40px; padding: 0; gap: 0; justify-content: center; border-radius: 10px; border: 1px solid var(--line-bright); background: var(--panel); color: var(--c); box-shadow: var(--shadow); transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.links .btn i { font-size: 17px; color: inherit; }
+.links .btn { --c: var(--signal); position: relative; width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; border-radius: 10px; border: 1px solid var(--line-bright); background: var(--panel); color: var(--c); box-shadow: var(--shadow); transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.links .btn i { font-size: 18px; color: inherit; }
 .links .btn:hover, .links .btn:focus-visible { transform: translateY(-3px); background: var(--c); color: var(--void); border-color: var(--c); box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 30%, transparent); outline: none; }
 .links .btn:nth-child(1) { --c: var(--s1); } .links .btn:nth-child(2) { --c: var(--s2); } .links .btn:nth-child(3) { --c: var(--s3); }
 .links .btn:nth-child(4) { --c: var(--s4); } .links .btn:nth-child(5) { --c: var(--s5); } .links .btn:nth-child(6) { --c: var(--s6); }
-.links .btn.theme-toggle { --c: var(--s7); }
 .links .btn::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(10px) scale(0.85); background: var(--ink); color: var(--panel); border: 1px solid var(--ink); border-radius: 6px; padding: 4px 9px; font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1); z-index: 20; }
 .links .btn:hover::after, .links .btn:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
@@ -100,7 +99,9 @@ html { overflow-y: scroll; }
 .tab-btn.active { color: var(--ink); }
 .tab-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal); }
 .tab-btn:not(.active):hover { color: var(--ink); }
-.tab-btn[disabled] { opacity: .4; cursor: default; pointer-events: none; }
+.section-tools { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.theme-toggle { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line-bright); background: var(--panel); color: var(--ink-dim); cursor: pointer; font-size: 13px; transition: border-color .2s, color .2s; }
+.theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--signal); color: var(--signal); outline: none; }
 .section-count { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); padding: 6px 12px; border: 1px solid var(--line-bright); background: var(--panel); }
 
 /* ── tag + chip (shared) ── */
