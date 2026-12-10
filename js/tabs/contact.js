@@ -3,7 +3,7 @@ App.registerTab({
   id: 'contact',
   label: 'Contact',
   render(page) {
-    ppage.innerHTML = `
+    page.innerHTML = `
       <div class="contact-form">
         <p class="contact-intro">
           Got a project, a question, or just want to talk graphics, games, engines, or anything else? Reach out
