@@ -2,6 +2,7 @@
 App.registerTab({
   id: 'software',
   label: 'Software',
+  enabled: false,
   render(page) {
     App.setCount(SOFTWARE_LIST.length);
     page.innerHTML = '<div class="grid"></div>';

@@ -4,6 +4,7 @@ const RESUME_ID = '1nTlIL2HIKtqSjpGZBsgVzfwGdotriTg5'; // Google Drive file id
 App.registerTab({
   id: 'resume',
   label: 'Resume',
+  enabled: true,
   render(page) {
     page.innerHTML = `
       <div class="resume-panel">

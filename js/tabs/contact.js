@@ -2,6 +2,7 @@
 App.registerTab({
   id: 'contact',
   label: 'Contact',
+  enabled: true,
   render(page) {
     page.innerHTML = `
       <div class="contact-form">
