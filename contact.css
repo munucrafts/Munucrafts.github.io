@@ -1,0 +1,2 @@
+/* Contact tab: email with copy button */
+.email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 17px; font-weight: 600; margin-top: 12px; }
