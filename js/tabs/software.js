@@ -1,28 +1,27 @@
-/* Software tab: builds project cards from SOFTWARE_LIST. Styles: css/software.css */
+/* Software tab: project cards from SOFTWARE_LIST. Styles: css/software.css */
 App.registerTab({
   id: 'software',
   label: 'Software',
   render(page) {
-    page.innerHTML = App.header('Software', SOFTWARE_LIST.length) + '<div class="software-grid"></div>';
-    const grid = page.querySelector('.software-grid');
-
+    App.setCount(SOFTWARE_LIST.length);
+    page.innerHTML = '<div class="grid"></div>';
+    const grid = page.querySelector('.grid');
     SOFTWARE_LIST.forEach(p => {
       const color = CATEGORY_COLORS[p.category];
-      const desc = p.desc.length > 140 ? p.desc.slice(0, 140) + '…' : p.desc;
-      const card = document.createElement('article');
-      card.className = 'software-card';
-      card.tabIndex = 0;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.setProperty('--swatch', color);
       card.innerHTML = `
-        <div class="software-thumb">${p.thumb ? `<img src="${p.thumb}" alt="">` : `<i class="${p.icon}"></i>`}</div>
-        <div class="software-body">
-          <span class="tag" style="--c:${color}">${p.tag}</span>
-          <h3 class="software-title">${p.title}</h3>
-          <p class="software-desc">${desc}</p>
+        <div class="tick tl"></div>
+        <div class="tick br"></div>
+        <div class="card-thumb">${p.thumb ? `<img src="${p.thumb}" />` : `<div class="card-thumb-placeholder"><i class="${p.icon}"></i></div>`}</div>
+        <div class="card-body">
+          <h3 class="card-title">${p.title}</h3>
+          ${App.tagHTML(color, p.tag)}
+          <p class="card-desc">${p.desc.slice(0, 140)}…</p>
         </div>
-        <div class="chips">${p.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>`;
-      const open = () => App.openModal({ ...p, color });
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+        <div class="card-footer">${p.chips.map(ch => `<span class="chip">${ch}</span>`).join('')}</div>`;
+      card.addEventListener('click', () => App.openModal({ ...p, color }));
       grid.appendChild(card);
     });
   }

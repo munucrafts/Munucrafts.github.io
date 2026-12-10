@@ -15,7 +15,8 @@ site/
 │   ├── resume.css          Look of the Resume tab
 │   └── contact.css         Look of the Contact tab
 └── js/
-    ├── app.js              Core: tab switching, page heading, image modal, email
+    ├── app.js              Core: tab switching, entry count, image modal, email
+    ├── background.js       Rotating wireframe shapes in the background
     ├── tabs/               Layout of each tab (what HTML it builds)
     │   ├── software.js
     │   ├── blog.js
@@ -61,7 +62,8 @@ Example: a "Shaders" tab.
      id: 'shader',        // link: yoursite/#shader
      label: 'Shaders',    // text in the tab bar
      render(page) {
-       page.innerHTML = App.header('Shaders', SHADER_LIST.length) + `
+       App.setCount(SHADER_LIST.length);
+       page.innerHTML = `
          <div class="shader-grid">
            ${SHADER_LIST.map(s => `
              <a class="shader-tile" href="${s.url}" target="_blank">
@@ -92,7 +94,8 @@ Tabs appear in the bar in the same order as their script tags. A tab without a l
 
 ## Helpers in `app.js`
 
-- `App.header(title, count)` builds the page heading. The count is optional.
-- `App.openModal(data)` opens the image modal. It reads `images`, `title`, `subtitle`, `tag`, `color`, `desc`, `features`, `chips`, `link` and `linkLabel`.
+- `App.setCount(n)` shows "0n Entries" next to the tabs. Tabs that don't call it have no count.
+- `App.tagHTML(color, text)` builds a colored tag like the ones on the Software cards.
+- `App.openModal(data)` opens the image modal. It reads `images`, `icon`, `title`, `subtitle`, `tag`, `color`, `desc`, `features`, `chips`, `link`, `linkIcon` and `linkLabel`.
 - `App.EMAIL` holds your email address. To change it, edit the top of `app.js`.
-- `.tag`, `.chip`, `.btn` and `.panel` are shared classes in `styles.css` that any tab can use.
+- `.btn`, `.btn-primary`, `.chip` and `.card-tag` are shared classes in `styles.css` that any tab can use.
