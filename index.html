@@ -23,6 +23,31 @@
   <link rel="stylesheet" href="css/blog.css?v=7" />
   <link rel="stylesheet" href="css/resume.css?v=7" />
   <link rel="stylesheet" href="css/contact.css?v=7" />
+
+  <!-- header tweaks: more top space + theme toggle grouped beside social links.
+       Move these rules into css/styles.css whenever you like. -->
+  <style>
+    .hero { padding-top: 32px; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .actions-divider {
+      width: 1px;
+      height: 22px;
+      background: currentColor;
+      opacity: 0.2;
+      margin: 0 6px;
+    }
+
+    @media (max-width: 600px) {
+      .hero-actions { flex-wrap: wrap; gap: 10px; }
+      .actions-divider { display: none; }
+    }
+  </style>
 </head>
 
 <body>
@@ -42,14 +67,20 @@
           </div>
         </div>
 
-        <nav class="links">
-          <a class="btn" data-tooltip="Email" aria-label="Email" href="#" id="sidebar-email-link"><i class="fas fa-envelope"></i></a>
-          <a class="btn" data-tooltip="GitHub" aria-label="GitHub" href="https://github.com/munucrafts" target="_blank"><i class="fab fa-github"></i></a>
-          <a class="btn" data-tooltip="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/munucrafts/" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a class="btn" data-tooltip="YouTube" aria-label="YouTube" href="https://www.youtube.com/@munucrafts" target="_blank"><i class="fab fa-youtube"></i></a>
-          <a class="btn" data-tooltip="Itch.io" aria-label="Itch.io" href="https://munucrafts.itch.io" target="_blank"><i class="fas fa-gamepad"></i></a>
-          <a class="btn" data-tooltip="Shadertoy" aria-label="Shadertoy" href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank"><i class="fas fa-code"></i></a>
-        </nav>
+        <div class="hero-actions">
+          <nav class="links">
+            <a class="btn" data-tooltip="Email" aria-label="Email" href="#" id="sidebar-email-link"><i class="fas fa-envelope"></i></a>
+            <a class="btn" data-tooltip="GitHub" aria-label="GitHub" href="https://github.com/munucrafts" target="_blank"><i class="fab fa-github"></i></a>
+            <a class="btn" data-tooltip="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/munucrafts/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a class="btn" data-tooltip="YouTube" aria-label="YouTube" href="https://www.youtube.com/@munucrafts" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a class="btn" data-tooltip="Itch.io" aria-label="Itch.io" href="https://munucrafts.itch.io" target="_blank"><i class="fas fa-gamepad"></i></a>
+            <a class="btn" data-tooltip="Shadertoy" aria-label="Shadertoy" href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank"><i class="fas fa-code"></i></a>
+          </nav>
+
+          <span class="actions-divider" aria-hidden="true"></span>
+
+          <button class="theme-toggle" id="theme-toggle" title="Dark theme" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
       </div>
 
       <p class="bio">Hi, I'm Sarthak, also known as Munucrafts. I'm into Computer Graphics Programming, Game
@@ -64,7 +95,6 @@
         <nav class="tab-nav" id="tab-nav"></nav>
         <div class="section-tools">
           <span class="section-count" id="proj-count"></span>
-          <button class="theme-toggle" id="theme-toggle" title="Dark theme" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
         </div>
       </div>
       <div id="page"></div>
