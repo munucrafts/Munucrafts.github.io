@@ -45,7 +45,7 @@ const App = (() => {
     const root = document.documentElement;
     const paint = () => {
       const dark = root.dataset.theme === 'dark';
-      btn.innerHTML = `<i class="fa-solid fa-${dark ? 'sun' : 'moon'}"></i>`;
+      btn.innerHTML = `<i class="${dark ? 'fa-regular fa-sun' : 'fa-solid fa-moon'}"></i>`;
       btn.title = dark ? 'Light theme' : 'Dark theme';
     };
     btn.addEventListener('click', () => {
@@ -55,7 +55,7 @@ const App = (() => {
     });
     paint();
   }
-
+  
   /* ── modal ──
      data: { images, icon, title, subtitle, tag, color, desc, features, chips, link, linkIcon, linkLabel } */
   let idx = 0, total = 0;
