@@ -1,7 +1,7 @@
 /* Software tab: grid of project cards */
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-.card { background: var(--panel); border: 1px solid var(--line-bright); box-shadow: var(--shadow); border-top: 5px solid var(--swatch, var(--line-bright)); overflow: hidden; cursor: pointer; position: relative; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
-.card:hover { background: var(--panel); border-color: var(--signal); border-top-color: var(--swatch, var(--signal)); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.card { background: var(--panel); border: 1.5px solid var(--card-border); border-top: 5px solid var(--swatch, var(--line-bright)); overflow: hidden; cursor: pointer; position: relative; transition: border-color .2s, background .2s, transform .2s, box-shadow .2s; }
+.card:hover { background: var(--panel-2); border-color: var(--signal); border-top-color: var(--swatch, var(--signal)); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .tick { position: absolute; width: 10px; height: 10px; border: 1.5px solid var(--accent-cool); opacity: 0; transition: opacity .2s; z-index: 3; pointer-events: none; }
 .tick.tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
 .tick.br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
@@ -13,7 +13,7 @@
 .card-thumb-placeholder i { font-size: 30px; color: var(--line-bright); }
 .card-body { padding: 12px 14px 10px; }
 .card-title { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-.card-desc { font-size: 14.5px; color: var(--ink-body); line-height: 1.55; }
+.card-desc { font-size: 14.5px; font-weight: 400; color: var(--ink-body); line-height: 1.55; }
 .card-footer { padding: 10px 14px; border-top: 1px solid var(--line); display: flex; gap: 6px; flex-wrap: wrap; }
 
 @media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, 1fr); } }

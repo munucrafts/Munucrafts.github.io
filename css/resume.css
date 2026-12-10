@@ -1,4 +1,4 @@
 /* Resume tab: embedded Google Drive preview */
-.resume-panel { background: var(--panel); border: 1px solid var(--line-bright); box-shadow: var(--shadow); border-top: 5px solid var(--signal); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.resume-panel { background: var(--panel); border: 1.5px solid var(--card-border); border-top: 5px solid var(--signal); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
 .resume-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .resume-frame { width: 100%; height: 75vh; border: 1px solid var(--line-bright); background: var(--panel-2); }

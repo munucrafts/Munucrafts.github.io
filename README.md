@@ -100,7 +100,7 @@ The toggle on the right of the tab bar switches themes and remembers the choice 
 
 ## Updating files
 
-Every CSS/JS link in `index.html` ends in `?v=5`. After changing any of those files, raise the number so browsers load the new version instead of a cached one.
+Every CSS/JS link in `index.html` ends in `?v=7`. After changing any of those files, raise the number so browsers load the new version instead of a cached one.
 
 ## Helpers in `app.js`
 
