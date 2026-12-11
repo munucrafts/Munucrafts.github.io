@@ -90,7 +90,7 @@ html { overflow-y: scroll; }
 .hero { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
 .hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
 .hero-id { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
-.header-Logo { width: 76px; height: 76px; object-fit: contain; border: 2px solid var(--logo-ring); background: var(--panel); padding: 2px; border-radius: 38px; flex-shrink: 0; }
+.header-Logo { width: 76px; height: 76px; object-fit: contain; border: 2px solid var(--logo-ring); background: var(--panel); padding: 2px; border-radius: 38px; flex-shrink: 0; cursor: pointer; }
 .name-block { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
 .site-title { font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
 .status-line { font-family: var(--font-mono); font-size: 17px; color: var(--ink-body); letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap; }
