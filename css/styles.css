@@ -123,7 +123,7 @@ html { overflow-y: scroll; }
 .tab-btn.active { color: var(--ink); }
 .tab-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal); }
 .tab-btn:not(.active):hover { color: var(--ink); }
-.section-tools { display: flex; align-items: center; gap: 10px; }
+.section-tools { display: flex; align-items: center; gap: 10px; transform: translateY(1px); }
 .theme-toggle { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--count-border); background: var(--count-bg); color: var(--ink); cursor: pointer; font-size: 17px; border-radius: 50%; transition: border-color .2s, color .2s; }
 .theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--signal); color: var(--signal); outline: none; }
 .section-count { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); padding: 6px 12px; border: 1px solid var(--count-border); background: var(--count-bg); }
