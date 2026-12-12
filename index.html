@@ -17,38 +17,13 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=7" />
+  <link rel="stylesheet" href="css/styles.css?v=8" />
   <!-- one stylesheet per tab -->
   <link rel="stylesheet" href="css/software.css?v=7" />
   <link rel="stylesheet" href="css/blog.css?v=7" />
   <link rel="stylesheet" href="css/resume.css?v=7" />
   <link rel="stylesheet" href="css/contact.css?v=7" />
-
-  <!-- header tweaks: more top space + theme toggle grouped beside social links.
-       Move these rules into css/styles.css whenever you like. -->
-  <!-- <style>
-    .hero { padding-top: 11px; }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .actions-divider {
-      width: 1px;
-      height: 22px;
-      background: currentColor;
-      opacity: 0.2;
-      margin: 0 6px;
-    }
-
-    @media (max-width: 600px) {
-      .hero-actions { flex-wrap: wrap; gap: 10px; }
-      .actions-divider { display: none; }
-    }
-  </style>
-</head> -->
+</head>
 
 <body>
   <canvas id="bg"></canvas>
@@ -59,8 +34,8 @@
       <div class="hero-top">
         <div class="hero-id">
           <a href="/" aria-label="Reload homepage">
-              <img src="images/Logo.png" alt="Munucrafts Logo" class="header-Logo" />
-            </a>
+            <img src="images/Logo.png" alt="Munucrafts Logo" class="header-Logo" />
+          </a>
           <div class="name-block">
             <h1 class="site-title">MUNUCRAFTS</h1>
             <p class="status-line">
@@ -69,7 +44,18 @@
           </div>
         </div>
 
-        <div class="hero-actions">
+        <p class="bio">Hi, I'm Sarthak, also known as Munucrafts. I'm into Computer Graphics Programming, Game
+          Programming and Unreal Engine. I love building graphics engines, renderers, video games, and experimental
+          projects. I'm currently working on several projects. Feel free to check those out using the links below.
+          You're Welcome to connect with me anytime.</p>
+      </div>
+      <hr class="hero-rule" />
+    </header>
+
+    <main class="main-col">
+      <div class="section-header">
+        <nav class="tab-nav" id="tab-nav"></nav>
+        <div class="section-tools">
           <nav class="links">
             <a class="btn" data-tooltip="Email" aria-label="Email" href="#" id="sidebar-email-link"><i class="fas fa-envelope"></i></a>
             <a class="btn" data-tooltip="GitHub" aria-label="GitHub" href="https://github.com/munucrafts" target="_blank"><i class="fab fa-github"></i></a>
@@ -78,24 +64,8 @@
             <a class="btn" data-tooltip="Itch.io" aria-label="Itch.io" href="https://munucrafts.itch.io" target="_blank"><i class="fa-brands fa-itch-io"></i></a>
             <a class="btn" data-tooltip="Shadertoy" aria-label="Shadertoy" href="https://www.shadertoy.com/user/Munucrafts/sort=newest" target="_blank"><i class="fa-solid fa-bezier-curve"></i></a>
           </nav>
-
           <span class="actions-divider" aria-hidden="true"></span>
-
           <button class="theme-toggle" id="theme-toggle" title="Dark theme" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
-        </div>
-      </div>
-
-      <p class="bio">Hi, I'm Sarthak, also known as Munucrafts. I'm into Computer Graphics Programming, Game
-        Programming and Unreal Engine. I love building graphics engines, renderers, video games, and experimental
-        projects. I'm currently working on several projects. Feel free to check those out using the links below.
-        You're Welcome to connect with me anytime.</p>
-      <hr class="hero-rule" />
-    </header>
-
-    <main class="main-col">
-      <div class="section-header">
-        <nav class="tab-nav" id="tab-nav"></nav>
-        <div class="section-tools">
           <span class="section-count" id="proj-count"></span>
         </div>
       </div>
