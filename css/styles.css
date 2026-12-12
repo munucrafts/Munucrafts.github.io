@@ -83,13 +83,12 @@ html { overflow-y: scroll; }
 #bg, #vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 #vignette { background: radial-gradient(ellipse at 50% 20%, transparent 45%, var(--vignette-edge) 100%); }
 
-/* spacing: top padding (was 16px + 11px) leaves just enough room for the tooltips above the icons */
-.site { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 18px 24px 32px; }
+.site { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 16px 24px 48px; }
 @media (min-width: 1600px) { .site { max-width: 1560px; } }
 
 /* ── hero ── */
-.hero { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-.hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
+.hero { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
 .hero-id { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 .header-Logo { width: 76px; height: 76px; object-fit: contain; border: 2px solid var(--logo-ring); background: var(--panel); padding: 2px; border-radius: 38px; flex-shrink: 0; cursor: pointer; }
 .name-block { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
@@ -98,7 +97,7 @@ html { overflow-y: scroll; }
 .company-link { color: var(--signal); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: border-color .2s; }
 .company-link:hover { border-color: var(--signal); }
 .bio { font-size: 15.5px; color: var(--ink-body); line-height: 1.65; }
-.hero-rule { height: 1px; background: var(--line-bright); border: none; margin: 8px 0 0; }
+.hero-rule { height: 1px; background: var(--line-bright); border: none; margin: 0; }
 
 /* ── buttons ── */
 .btn { display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px; border: 1px solid var(--btn-border); background: var(--panel-2); color: var(--ink); font-family: var(--font-mono); font-size: 14px; text-decoration: none; transition: border-color .2s, color .2s, background .2s; cursor: pointer; border-radius: 8px; }
@@ -114,13 +113,13 @@ html { overflow-y: scroll; }
 .links .btn:hover, .links .btn:focus-visible { transform: translateY(-3px); background: var(--c); color: var(--void); border-color: var(--c); box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 40%, transparent); outline: none; }
 .links .btn:nth-child(1) { --c: var(--s1); } .links .btn:nth-child(2) { --c: var(--s2); } .links .btn:nth-child(3) { --c: var(--s3); }
 .links .btn:nth-child(4) { --c: var(--s4); } .links .btn:nth-child(5) { --c: var(--s5); } .links .btn:nth-child(6) { --c: var(--s6); }
-.links .btn::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%) translateY(10px) scale(0.85); background: var(--void); color: var(--ink); border: 1px solid var(--line-bright); border-radius: 6px; padding: 4px 9px; font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1); z-index: 20; }
+.links .btn::after { content: attr(data-tooltip); position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(10px) scale(0.85); background: var(--void); color: var(--ink); border: 1px solid var(--line-bright); border-radius: 6px; padding: 4px 9px; font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .3s cubic-bezier(.34, 1.56, .64, 1); z-index: 20; }
 .links .btn:hover::after, .links .btn:focus-visible::after { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
 /* ── tab bar ── */
-.section-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; min-height: 32px; } /* fixed row height so the tabs never shift when the entries count appears or disappears */
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 15px; }
 .tab-nav { display: flex; gap: 22px; }
-.tab-btn { appearance: none; background: none; border: none; font-family: var(--font-mono); font-size: 15.5px; font-weight: 600; color: var(--ink-dim); padding: 0 0 6px; cursor: pointer; position: relative; transition: color .2s; }
+.tab-btn { appearance: none; background: none; border: none; font-family: var(--font-mono); font-size: 15.5px; font-weight: 600; color: var(--ink-dim); padding: 0 0 10px; cursor: pointer; position: relative; transition: color .2s; }
 .tab-btn.active { color: var(--ink); }
 .tab-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--signal); }
 .tab-btn:not(.active):hover { color: var(--ink); }
