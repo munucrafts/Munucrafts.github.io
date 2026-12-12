@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
   <!-- one stylesheet per tab -->
   <link rel="stylesheet" href="css/software.css?v=7" />
   <link rel="stylesheet" href="css/blog.css?v=7" />
@@ -54,7 +54,10 @@
 
     <main class="main-col">
       <div class="section-header">
-        <nav class="tab-nav" id="tab-nav"></nav>
+        <div class="tabs-left">
+          <nav class="tab-nav" id="tab-nav"></nav>
+          <span class="section-count" id="proj-count"></span>
+        </div>
         <div class="section-tools">
           <nav class="links">
             <a class="btn" data-tooltip="Email" aria-label="Email" href="#" id="sidebar-email-link"><i class="fas fa-envelope"></i></a>
@@ -66,7 +69,6 @@
           </nav>
           <span class="actions-divider" aria-hidden="true"></span>
           <button class="theme-toggle" id="theme-toggle" title="Dark theme" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
-          <span class="section-count" id="proj-count"></span>
         </div>
       </div>
       <div id="page"></div>
