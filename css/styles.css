@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap');
 
 /* Shared styles: theme, background, header, tab bar, buttons, modal, footer.
    Each tab has its own file in css/ for everything inside that tab. */
@@ -91,11 +91,14 @@ html { overflow-y: scroll; }
 /* ── hero ── */
 .hero { display: flex; flex-direction: column; gap: 18px; margin-bottom: 18px; }
 .hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
-.hero-id { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+.hero-id { display: flex; align-items: center; gap: 18px; flex-shrink: 0; padding: 12px 28px 12px 12px; background: var(--panel); border: 1px solid var(--line-bright); border-radius: 8px; }
 .header-Logo { width: 76px; height: 76px; object-fit: contain; border: 2px solid var(--logo-ring); background: var(--panel); padding: 2px; border-radius: 38px; flex-shrink: 0; cursor: pointer; }
-.name-block { display: flex; flex-direction: column; justify-content: center; gap: 4px; flex-shrink: 0; height: 76px; padding: 0 18px; background: var(--panel); border: 1px solid var(--card-border); border-top: 4px solid var(--signal); }
-.site-title { font-family: var(--font-mono); font-size: 28px; font-weight: 700; letter-spacing: 0.05em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
-.status-line { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 500; color: var(--ink-body); line-height: 1.25; white-space: nowrap; }
+/* keep any wrapper around the logo exactly as tall as the logo */
+.hero-id > :first-child { display: flex; margin: 0; }
+.header-Logo { display: block; margin: 0; }
+.name-block { display: flex; flex-direction: column; justify-content: center; gap: 4px; flex-shrink: 0; height: 76px; }
+.site-title { font-family: 'Manrope', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
+.status-line { font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 500; color: var(--ink-body); line-height: 1.25; white-space: nowrap; }
 .company-link { color: var(--signal); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: border-color .2s; }
 .company-link:hover { border-color: var(--signal); }
 .bio { font-size: 15.5px; color: var(--ink-body); line-height: 1.65; }
@@ -184,7 +187,7 @@ html { overflow-y: scroll; }
 }
 @media (max-width: 480px) {
   .hero-id { flex-shrink: 1; max-width: 100%; gap: 12px; }
-  .name-block { flex-shrink: 1; min-width: 0; height: auto; min-height: 76px; padding: 6px 12px; }
+  .name-block { flex-shrink: 1; min-width: 0; height: auto; min-height: 76px; }
   .site-title { font-size: 24px; }
   .status-line { font-size: 15px; white-space: normal; }
 }
