@@ -94,11 +94,11 @@ html { overflow-y: scroll; }
 /* keep any wrapper around the logo exactly as tall as the logo */
 .hero-id > :first-child { display: flex; margin: 0; }
 .header-Logo { display: block; margin: 0; }
-.name-block { display: flex; flex-direction: column; justify-content: center; gap: 4px; flex-shrink: 0; height: 76px; }
+.name-block { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; flex-shrink: 0; height: 76px; }
 .site-title { font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
-.status-line { font-family: var(--font-sans); font-size: 18px; font-weight: 500; color: var(--ink-body); line-height: 1.25; white-space: nowrap; }
-.company-link { color: var(--signal); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: border-color .2s; }
-.company-link:hover { border-color: var(--signal); }
+.status-line { font-family: var(--font-mono); font-size: 14.5px; font-weight: 600; color: var(--void); background: var(--signal); padding: 4px 10px; line-height: 1.4; letter-spacing: 0.02em; white-space: nowrap; }
+.company-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.company-link:hover { text-decoration-thickness: 2px; }
 .bio { font-size: 15.5px; color: var(--ink-body); line-height: 1.65; }
 .hero-rule { height: 1px; background: var(--line-bright); border: none; margin: 0; }
 
