@@ -92,8 +92,7 @@ html { overflow-y: scroll; }
 .hero-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
 .hero-id { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 .header-Logo { width: 76px; height: 76px; object-fit: contain; border: 2px solid var(--logo-ring); background: var(--panel); padding: 2px; border-radius: 38px; flex-shrink: 0; cursor: pointer; }
-.header-Logo { border-color: #ffffff; background: #ffffff; box-shadow: 0 0 10px 1px rgba(39, 147, 201, .25); }
-:root[data-theme="dark"] .header-Logo { box-shadow: 0 0 6px 0 rgba(39, 147, 201, .15); }
+.header-Logo { border-color: #ffffff; background: #ffffff; box-shadow: 0 0 10px 3px rgba(39, 147, 201, .5); }
 .name-block { margin-left: 6px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
 .site-title { font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); line-height: 1.15; white-space: nowrap; }
 .status-line { font-family: var(--font-mono); font-size: 17px; color: var(--ink); letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap; }
