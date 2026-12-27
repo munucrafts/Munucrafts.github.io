@@ -32,7 +32,7 @@
     const L = Math.hypot(W, H);            // long enough to reach past the corners when tilted
     cx.save();
     cx.translate(W / 2, H / 2);
-    cx.rotate(20 * Math.PI / 180);         // positive = falls from top left to bottom right
+    cx.rotate(-20 * Math.PI / 180);        // -20 = tilt in degrees
     cx.translate(-L / 2, -H / 2);
     WAVES.forEach((w, i) => {
       const time = still.matches ? 0 : t * 0.0005 * w.speed;   // 0.0005 = wave speed
