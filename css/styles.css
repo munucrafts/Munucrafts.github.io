@@ -11,17 +11,17 @@
 :root {
   /* light theme */
   --void: #ffffff;            /* text on coloured fills (tags, primary buttons) */
-  --panel: #ffffff; --panel-2: #f3f5fc;
-  --line: #e4e6f2; --line-bright: #d1d6ea;
-  --ink: #11151d; --ink-body: #262d3a; --ink-dim: #4f5868;
-  --signal: #2f55d4; --signal-soft: #2f55d41a; --signal-hover: #2441a8;
-  --accent-cool: #2f7fe0;
-  --cat-engine: #2a8bd0; --cat-raster: #1d8f63; --cat-render: #4a69d4;
-  --cat-tools: #9447b6; --cat-unreal: #cc5c25; --cat-gameplay: #cc3d3a;
-  /* one flat colour: all three stops match */
-  --grad-bottom: #eef3fb; --grad-mid: #eef3fb; --grad-top: #eef3fb;
+  --panel: #ffffff; --panel-2: #f5f5fb;
+  --line: #e6e6f2; --line-bright: #d5d6e8;
+  --ink: #171a36; --ink-body: #2b2f4a; --ink-dim: #535874;
+  --signal: #4648c4; --signal-soft: #4648c41a; --signal-hover: #34369e;
+  --accent-cool: #0e8f8a;
+  --cat-engine: #0e7c9b; --cat-raster: #18804f; --cat-render: #3b5bdb;
+  --cat-tools: #8e3fb5; --cat-unreal: #c2541a; --cat-gameplay: #c93654;
+  /* flat background: all three stops match */
+  --grad-bottom: #f3f4fa; --grad-mid: #f3f4fa; --grad-top: #f3f4fa;
   --shadow-hover: 0 12px 26px rgba(70, 60, 140, .16);
-  --card-border: #c3c9e0;
+  --card-border: #c4c6dc;
   --btn-border: rgba(20, 30, 50, .25);
   --logo-ring: rgba(20, 30, 50, .75);
   --tile-highlight: rgba(255, 255, 255, .8);
@@ -32,12 +32,12 @@
   --tint-1: transparent; --tint-2: transparent;
   --vignette-edge: rgba(0, 0, 0, 0);
   --modal-shadow: rgba(20, 30, 50, .22);
-  --wire: 70, 100, 180;       /* background wireframe colour (r, g, b) */
+  --wire: 90, 92, 170;       /* background wireframe colour (r, g, b) */
   --wire-alpha: .45;
   --tile-bg: rgba(255, 255, 255, .92);   /* carousel buttons, counter */
   --overlay: rgba(20, 28, 40, .45);
   /* social link colours, in order: email, github, linkedin, youtube, itch, shadertoy */
-  --s1: #1f6fd1; --s2: #24292f; --s3: #0a66c2; --s4: #e02f2f; --s5: #e2445c; --s6: #d9641e;
+  --s1: #4648c4; --s2: #24292f; --s3: #0a66c2; --s4: #d92d2d; --s5: #d6336c; --s6: #c2541a;
 }
 
 /* dark theme (the original look) */
@@ -172,11 +172,6 @@ html { overflow-y: scroll; }
 .footer-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .attribution-link { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid var(--attr-border); color: var(--ink-dim); text-decoration: none; font-size: 13px; transition: border-color .2s, color .2s; }
 .attribution-link:hover { border-color: var(--signal); color: var(--signal); }
-
-/* ── day theme accents: solid colour only ── */
-:root:not([data-theme="dark"]) .hero-rule { height: 2px; background: var(--ink); }
-:root:not([data-theme="dark"]) .header-Logo { border: 3px solid var(--signal); }
-:root:not([data-theme="dark"]) .links .btn:not(:hover):not(:focus-visible) { background: var(--panel); border-color: var(--c); }
 
 @media (max-width: 1000px) { .feat-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .hero-top { flex-direction: column; } .links { align-self: center; } }

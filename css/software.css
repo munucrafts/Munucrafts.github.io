@@ -16,19 +16,6 @@
 .card-desc { font-size: 14.5px; font-weight: 400; color: var(--ink-body); line-height: 1.55; }
 .card-footer { padding: 10px 14px; border-top: 1px solid var(--line); display: flex; gap: 6px; flex-wrap: wrap; }
 
-/* day theme: chips take the category colour, hover gets a solid offset shadow */
-:root:not([data-theme="dark"]) .card-footer .chip {
-  background: color-mix(in srgb, var(--swatch, var(--signal)) 12%, white);
-  border-color: transparent;
-  color: color-mix(in srgb, var(--swatch, var(--signal)) 65%, black);
-}
-:root:not([data-theme="dark"]) .card:hover {
-  background: var(--panel);
-  border-color: var(--swatch, var(--signal));
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 var(--swatch, var(--signal));
-}
-
 @media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
