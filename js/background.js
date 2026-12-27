@@ -13,22 +13,16 @@
   window.addEventListener('resize', resize);
   resize();
 
-  /* ── waves: points on a 600 x 260 design grid, stretched to the window ── */
+  /* ── waves: heights are fractions of the window height ── */
   const WAVES = [
-    { alpha: 0.75, phase: 0, speed: 1, start: [-20, 220], curves: [
-      [150, 260, 230, 20, 420, 60], [610, 100, 560, 150, 620, 20]], edge: [620, 100], back: [
-      [540, 230, 470, 130, 380, 140], [290, 150, 200, 320, -20, 270]] },
-    { alpha: 0.45, phase: 2.1, speed: 0.8, start: [-20, 130], curves: [
-      [120, 170, 250, 0, 400, 20], [550, 40, 560, 60, 620, -20]], edge: [620, 30], back: [
-      [520, 140, 440, 60, 350, 90], [260, 120, 130, 250, -20, 190]] },
-    { alpha: 0.4, phase: 4.2, speed: 1.25, start: [-20, 250], curves: [
-      [130, 200, 240, 230, 360, 200], [480, 170, 540, 230, 620, 180]], edge: [620, 250], back: [
-      [520, 290, 440, 240, 340, 265], [220, 290, 100, 260, -20, 300]] }
+    { y: 0.38, amp: 0.10, thick: 0.13, len: 1.1, speed: 1,    phase: 0 },
+    { y: 0.56, amp: 0.12, thick: 0.11, len: 0.9, speed: -0.75, phase: 2.1 },
+    { y: 0.76, amp: 0.09, thick: 0.14, len: 1.3, speed: 1.2,  phase: 4.2 }
   ];
-  /* gradient start and end for each wave */
+  /* one colour per wave (r, g, b) */
   const COLORS = {
-    light: [['#6cc4ee', '#7edcc6'], ['#7aa9ee', '#8fd3f4'], ['#4fc3c9', '#a5e6c0']],
-    dark:  [['#1d5c85', '#17655f'], ['#2b4a8c', '#1f6f93'], ['#125863', '#1e7a62']]
+    light: ['39, 147, 201', '80, 126, 214', '32, 168, 156'],
+    dark:  ['56, 160, 220', '92, 122, 224', '40, 172, 156']
   };
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -36,25 +30,31 @@
     cx.clearRect(0, 0, W, H);
     const colors = COLORS[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
     WAVES.forEach((w, i) => {
-      const time = still.matches ? 0 : t * 0.0006 * w.speed;   // 0.0006 = wave speed
-      const pt = (x, y) => [
-        x / 600 * W,
-        (y + Math.sin(time + x * 0.01 + w.phase) * 38) / 260 * H   // 38 = up and down distance
-      ];
-      const curve = c => cx.bezierCurveTo(...pt(c[0], c[1]), ...pt(c[2], c[3]), ...pt(c[4], c[5]));
-      const fill = cx.createLinearGradient(0, 0, W, H);
-      fill.addColorStop(0, colors[i][0]); fill.addColorStop(1, colors[i][1]);
+      const time = still.matches ? 0 : t * 0.0005 * w.speed;   // 0.0005 = wave speed
+      const top = [], bottom = [];
+      for (let k = 0; k <= 120; k++) {
+        const u = k / 120, a = u * Math.PI * 2 * w.len + w.phase;
+        const y = w.y + w.amp * Math.sin(a - time) + w.amp * 0.35 * Math.sin(a * 2.1 + time * 0.6);
+        const half = w.thick / 2 * (0.65 + 0.35 * Math.sin(a * 1.4 + time * 0.8));   // swells and narrows
+        top.push([u * W, (y - half) * H]);
+        bottom.push([u * W, (y + half) * H]);
+      }
+      const fill = cx.createLinearGradient(0, 0, W, 0);
+      fill.addColorStop(0, `rgba(${colors[i]}, 0.10)`);
+      fill.addColorStop(0.5, `rgba(${colors[i]}, 0.28)`);
+      fill.addColorStop(1, `rgba(${colors[i]}, 0.14)`);
       cx.fillStyle = fill;
-      cx.globalAlpha = w.alpha;
       cx.beginPath();
-      cx.moveTo(...pt(...w.start));
-      w.curves.forEach(curve);
-      cx.lineTo(...pt(...w.edge));
-      w.back.forEach(curve);
+      top.forEach(p => cx.lineTo(p[0], p[1]));
+      bottom.reverse().forEach(p => cx.lineTo(p[0], p[1]));
       cx.closePath();
       cx.fill();
+      cx.strokeStyle = `rgba(${colors[i]}, 0.55)`;
+      cx.lineWidth = 1.5;
+      cx.beginPath();
+      top.forEach(p => cx.lineTo(p[0], p[1]));
+      cx.stroke();
     });
-    cx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
