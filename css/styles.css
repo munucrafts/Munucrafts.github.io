@@ -19,7 +19,7 @@
   --cat-engine: #0284c7; --cat-raster: #059669; --cat-render: #2563eb;
   --cat-tools: #7c3aed; --cat-unreal: #ea580c; --cat-gameplay: #dc2626;
   /* flat background: all three stops match */
-  --grad-bottom: #ebf1f4; --grad-mid: #ebf1f4; --grad-top: #ebf1f4;
+  --grad-bottom: #eef8fb; --grad-mid: #eef8fb; --grad-top: #eef8fb;
   --shadow-hover: 0 12px 26px rgba(23, 50, 75, .14);
   --card-border: #c2d3dc;
   --btn-border: rgba(20, 30, 50, .25);

@@ -1,4 +1,4 @@
-/* Background: slowly rotating wireframe icosahedra in the side margins */
+/* Background: flowing ribbons (day) + slowly rotating wireframe icosahedra in the side margins */
 (() => {
   const canvas = document.getElementById('bg'), cx = canvas.getContext('2d');
   let W, H, siteLeft = 0, siteRight = 0;
@@ -19,6 +19,40 @@
   window.addEventListener('resize', resize);
   resize();
 
+  /* ── ribbons: points on a 600 x 260 design grid, stretched to the window ── */
+  const RIBBONS = [
+    { alpha: 0.8, phase: 0, start: [-20, 220], curves: [
+      [150, 260, 230, 20, 420, 60], [610, 100, 560, 150, 620, 20]], edge: [620, 100], back: [
+      [540, 230, 470, 130, 380, 140], [290, 150, 200, 320, -20, 270]] },
+    { alpha: 0.4, phase: 2.5, start: [-20, 130], curves: [
+      [120, 170, 250, 0, 400, 20], [550, 40, 560, 60, 620, -20]], edge: [620, 30], back: [
+      [520, 140, 440, 60, 350, 90], [260, 120, 130, 250, -20, 190]] }
+  ];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function drawRibbons(t) {
+    const time = still.matches ? 0 : t * 0.0005;   // raise for faster waves
+    const fill = cx.createLinearGradient(0, 0, W, H);
+    fill.addColorStop(0, '#7fd0f2'); fill.addColorStop(1, '#8fe3cf');
+    cx.fillStyle = fill;
+    RIBBONS.forEach(r => {
+      const pt = (x, y) => [
+        x / 600 * W,
+        (y + Math.sin(time + x * 0.01 + r.phase) * 18) / 260 * H   // 18 = wave height
+      ];
+      const curve = c => cx.bezierCurveTo(...pt(c[0], c[1]), ...pt(c[2], c[3]), ...pt(c[4], c[5]));
+      cx.globalAlpha = r.alpha;
+      cx.beginPath();
+      cx.moveTo(...pt(...r.start));
+      r.curves.forEach(curve);
+      cx.lineTo(...pt(...r.edge));
+      r.back.forEach(curve);
+      cx.closePath();
+      cx.fill();
+    });
+    cx.globalAlpha = 1;
+  }
+
   const PHI = (1 + Math.sqrt(5)) / 2;
   const VERTS = [[-1,PHI,0],[1,PHI,0],[-1,-PHI,0],[1,-PHI,0],[0,-1,PHI],[0,1,PHI],[0,-1,-PHI],[0,1,-PHI],[PHI,0,-1],[PHI,0,1],[-PHI,0,-1],[-PHI,0,1]];
   const EDGES = [[0,11],[0,5],[0,1],[0,7],[0,10],[1,5],[1,7],[1,9],[1,8],[2,10],[2,11],[2,3],[2,6],[2,4],[3,4],[3,6],[3,8],[3,9],[4,5],[4,9],[4,11],[5,9],[5,11],[6,7],[6,8],[6,10],[7,8],[7,10],[8,9],[10,11]];
@@ -29,6 +63,7 @@
 
   function frame(t) {
     cx.clearRect(0, 0, W, H);
+    if (document.documentElement.dataset.theme !== 'dark') drawRibbons(t);
     const css = getComputedStyle(document.documentElement);
     const wire = css.getPropertyValue('--wire').trim(), wireA = parseFloat(css.getPropertyValue('--wire-alpha')) || 1;
     measureSite();
