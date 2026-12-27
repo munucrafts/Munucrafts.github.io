@@ -11,17 +11,17 @@
 :root {
   /* light theme */
   --void: #ffffff;            /* text on coloured fills (tags, primary buttons) */
-  --panel: #ffffff; --panel-2: #f5f5fb;
-  --line: #e6e6f2; --line-bright: #d5d6e8;
-  --ink: #171a36; --ink-body: #2b2f4a; --ink-dim: #535874;
-  --signal: #4648c4; --signal-soft: #4648c41a; --signal-hover: #34369e;
-  --accent-cool: #0e8f8a;
-  --cat-engine: #0e7c9b; --cat-raster: #18804f; --cat-render: #3b5bdb;
-  --cat-tools: #8e3fb5; --cat-unreal: #c2541a; --cat-gameplay: #c93654;
+  --panel: #ffffff; --panel-2: #f2f5f7;
+  --line: #e4e9ed; --line-bright: #d2dae0;
+  --ink: #17232f; --ink-body: #2c3a47; --ink-dim: #53626f;
+  --signal: #24638f; --signal-soft: #24638f1a; --signal-hover: #1a4a6c;
+  --accent-cool: #24638f;
+  --cat-engine: #32709c; --cat-raster: #317a74; --cat-render: #52659f;
+  --cat-tools: #775c91; --cat-unreal: #a9644b; --cat-gameplay: #a25168;
   /* flat background: all three stops match */
-  --grad-bottom: #f3f4fa; --grad-mid: #f3f4fa; --grad-top: #f3f4fa;
-  --shadow-hover: 0 12px 26px rgba(70, 60, 140, .16);
-  --card-border: #c4c6dc;
+  --grad-bottom: #dfeaf1; --grad-mid: #dfeaf1; --grad-top: #dfeaf1;
+  --shadow-hover: 0 12px 26px rgba(23, 50, 75, .14);
+  --card-border: #c3ccd4;
   --btn-border: rgba(20, 30, 50, .25);
   --logo-ring: rgba(20, 30, 50, .75);
   --tile-highlight: rgba(255, 255, 255, .8);
@@ -32,12 +32,12 @@
   --tint-1: transparent; --tint-2: transparent;
   --vignette-edge: rgba(0, 0, 0, 0);
   --modal-shadow: rgba(20, 30, 50, .22);
-  --wire: 90, 92, 170;       /* background wireframe colour (r, g, b) */
+  --wire: 80, 115, 140;       /* background wireframe colour (r, g, b) */
   --wire-alpha: .45;
   --tile-bg: rgba(255, 255, 255, .92);   /* carousel buttons, counter */
   --overlay: rgba(20, 28, 40, .45);
   /* social link colours, in order: email, github, linkedin, youtube, itch, shadertoy */
-  --s1: #4648c4; --s2: #24292f; --s3: #0a66c2; --s4: #d92d2d; --s5: #d6336c; --s6: #c2541a;
+  --s1: #24638f; --s2: #2c3a47; --s3: #52659f; --s4: #a25168; --s5: #775c91; --s6: #a9644b;
 }
 
 /* dark theme (the original look) */
