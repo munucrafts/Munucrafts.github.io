@@ -29,6 +29,11 @@
   function frame(t) {
     cx.clearRect(0, 0, W, H);
     const colors = COLORS[document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'];
+    const L = Math.hypot(W, H);            // long enough to reach past the corners when tilted
+    cx.save();
+    cx.translate(W / 2, H / 2);
+    cx.rotate(-20 * Math.PI / 180);        // -20 = tilt in degrees
+    cx.translate(-L / 2, -H / 2);
     WAVES.forEach((w, i) => {
       const time = still.matches ? 0 : t * 0.0005 * w.speed;   // 0.0005 = wave speed
       const top = [], bottom = [];
@@ -36,25 +41,26 @@
         const u = k / 120, a = u * Math.PI * 2 * w.len + w.phase;
         const y = w.y + w.amp * Math.sin(a - time) + w.amp * 0.35 * Math.sin(a * 2.1 + time * 0.6);
         const half = w.thick / 2 * (0.65 + 0.35 * Math.sin(a * 1.4 + time * 0.8));   // swells and narrows
-        top.push([u * W, (y - half) * H]);
-        bottom.push([u * W, (y + half) * H]);
+        top.push([u * L, (y - half) * H]);
+        bottom.push([u * L, (y + half) * H]);
       }
-      const fill = cx.createLinearGradient(0, 0, W, 0);
-      fill.addColorStop(0, `rgba(${colors[i]}, 0.10)`);
-      fill.addColorStop(0.5, `rgba(${colors[i]}, 0.28)`);
-      fill.addColorStop(1, `rgba(${colors[i]}, 0.14)`);
+      const fill = cx.createLinearGradient(0, 0, L, 0);
+      fill.addColorStop(0, `rgba(${colors[i]}, 0.16)`);
+      fill.addColorStop(0.5, `rgba(${colors[i]}, 0.38)`);
+      fill.addColorStop(1, `rgba(${colors[i]}, 0.20)`);
       cx.fillStyle = fill;
       cx.beginPath();
       top.forEach(p => cx.lineTo(p[0], p[1]));
       bottom.reverse().forEach(p => cx.lineTo(p[0], p[1]));
       cx.closePath();
       cx.fill();
-      cx.strokeStyle = `rgba(${colors[i]}, 0.55)`;
+      cx.strokeStyle = `rgba(${colors[i]}, 0.7)`;
       cx.lineWidth = 1.5;
       cx.beginPath();
       top.forEach(p => cx.lineTo(p[0], p[1]));
       cx.stroke();
     });
+    cx.restore();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
