@@ -11,17 +11,17 @@
 :root {
   /* light theme */
   --void: #ffffff;            /* text on coloured fills (tags, primary buttons) */
-  --panel: #ffffff; --panel-2: #f4fbff;
-  --line: #ddeef7; --line-bright: #c4e0ef;
+  --panel: #ffffff; --panel-2: #f4f8fa;
+  --line: #e0e8ec; --line-bright: #ccd9e0;
   --ink: #0f172a; --ink-body: #1e293b; --ink-dim: #475569;
-  --signal: #08b0f7; --signal-soft: #08b0f71a; --signal-hover: #0793cf;
-  --accent-cool: #08b0f7;
+  --signal: #2386b8; --signal-soft: #2386b81a; --signal-hover: #1b6a93;
+  --accent-cool: #2386b8;
   --cat-engine: #0284c7; --cat-raster: #059669; --cat-render: #2563eb;
   --cat-tools: #7c3aed; --cat-unreal: #ea580c; --cat-gameplay: #dc2626;
   /* flat background: all three stops match */
-  --grad-bottom: #edf8fe; --grad-mid: #edf8fe; --grad-top: #edf8fe;
+  --grad-bottom: #ebf1f4; --grad-mid: #ebf1f4; --grad-top: #ebf1f4;
   --shadow-hover: 0 12px 26px rgba(23, 50, 75, .14);
-  --card-border: #bbddef;
+  --card-border: #c2d3dc;
   --btn-border: rgba(20, 30, 50, .25);
   --logo-ring: rgba(20, 30, 50, .75);
   --tile-highlight: rgba(255, 255, 255, .8);
@@ -32,12 +32,12 @@
   --tint-1: transparent; --tint-2: transparent;
   --vignette-edge: rgba(0, 0, 0, 0);
   --modal-shadow: rgba(20, 30, 50, .22);
-  --wire: 8, 140, 200;       /* background wireframe colour (r, g, b) */
+  --wire: 70, 120, 145;       /* background wireframe colour (r, g, b) */
   --wire-alpha: .45;
   --tile-bg: rgba(255, 255, 255, .92);   /* carousel buttons, counter */
   --overlay: rgba(20, 28, 40, .45);
   /* social link colours, in order: email, github, linkedin, youtube, itch, shadertoy */
-  --s1: #08b0f7; --s2: #0f172a; --s3: #0284c7; --s4: #dc2626; --s5: #e11d48; --s6: #ea580c;
+  --s1: #2386b8; --s2: #0f172a; --s3: #0284c7; --s4: #dc2626; --s5: #e11d48; --s6: #ea580c;
 }
 
 /* dark theme (the original look) */
