@@ -11,17 +11,17 @@
 :root {
   /* light theme */
   --void: #ffffff;            /* text on coloured fills (tags, primary buttons) */
-  --panel: #ffffff; --panel-2: #f2f5f7;
-  --line: #e4e9ed; --line-bright: #d2dae0;
-  --ink: #17232f; --ink-body: #2c3a47; --ink-dim: #53626f;
-  --signal: #24638f; --signal-soft: #24638f1a; --signal-hover: #1a4a6c;
-  --accent-cool: #24638f;
-  --cat-engine: #32709c; --cat-raster: #317a74; --cat-render: #52659f;
-  --cat-tools: #775c91; --cat-unreal: #a9644b; --cat-gameplay: #a25168;
+  --panel: #ffffff; --panel-2: #f5f7ff;
+  --line: #e2e8f8; --line-bright: #cbd5ee;
+  --ink: #0f172a; --ink-body: #1e293b; --ink-dim: #475569;
+  --signal: #2563eb; --signal-soft: #2563eb1a; --signal-hover: #1d4ed8;
+  --accent-cool: #2563eb;
+  --cat-engine: #0284c7; --cat-raster: #059669; --cat-render: #2563eb;
+  --cat-tools: #7c3aed; --cat-unreal: #ea580c; --cat-gameplay: #dc2626;
   /* flat background: all three stops match */
-  --grad-bottom: #dfeaf1; --grad-mid: #dfeaf1; --grad-top: #dfeaf1;
+  --grad-bottom: #eef2ff; --grad-mid: #eef2ff; --grad-top: #eef2ff;
   --shadow-hover: 0 12px 26px rgba(23, 50, 75, .14);
-  --card-border: #c3ccd4;
+  --card-border: #c7d2ee;
   --btn-border: rgba(20, 30, 50, .25);
   --logo-ring: rgba(20, 30, 50, .75);
   --tile-highlight: rgba(255, 255, 255, .8);
@@ -32,12 +32,12 @@
   --tint-1: transparent; --tint-2: transparent;
   --vignette-edge: rgba(0, 0, 0, 0);
   --modal-shadow: rgba(20, 30, 50, .22);
-  --wire: 80, 115, 140;       /* background wireframe colour (r, g, b) */
+  --wire: 79, 100, 200;       /* background wireframe colour (r, g, b) */
   --wire-alpha: .45;
   --tile-bg: rgba(255, 255, 255, .92);   /* carousel buttons, counter */
   --overlay: rgba(20, 28, 40, .45);
   /* social link colours, in order: email, github, linkedin, youtube, itch, shadertoy */
-  --s1: #24638f; --s2: #2c3a47; --s3: #52659f; --s4: #a25168; --s5: #775c91; --s6: #a9644b;
+  --s1: #2563eb; --s2: #0f172a; --s3: #0284c7; --s4: #dc2626; --s5: #e11d48; --s6: #ea580c;
 }
 
 /* dark theme (the original look) */
